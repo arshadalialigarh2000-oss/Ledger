@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Udhaar Tracker 3D</title>
+<title>Personal Ledger</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
@@ -11,7 +11,8 @@
   
   body {
     font-family: 'Inter', sans-serif;
-    background: #ffffff; /* Light background exact image match */
+    /* Premium soft background */
+    background: #f0f2f5; 
     color: #1e293b;
     min-height: 100vh;
     padding: 0;
@@ -20,178 +21,191 @@
 
   .container { max-width: 600px; margin: 0 auto; padding: 0 16px; }
 
-  /* ===== Top Header (Exact Image Match) ===== */
+  /* ===== Top Header ===== */
   .app-header {
     background-color: #141b2d;
     color: #ffffff;
-    padding: 24px 20px 30px 20px;
+    padding: 24px 20px 26px 20px;
     border-bottom-left-radius: 24px;
     border-bottom-right-radius: 24px;
-    margin-bottom: 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
+    margin-bottom: 24px;
+    /* Subtle 3D shadow for header */
+    box-shadow: 0 10px 20px -5px rgba(20, 27, 45, 0.3);
   }
-  .app-header-title { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
-  .app-header-sub { font-size: 12px; color: #94a3b8; font-weight: 500; }
-  .backup-btn-top {
-    background-color: #2c3a56;
-    color: #ffffff;
-    border: none;
-    padding: 8px 14px;
+  .app-header-title { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; }
+
+  /* ===== Premium 3D Card Base ===== */
+  .premium-card {
+    background: #f0f2f5;
     border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
+    /* Neumorphic 3D Shadows */
+    box-shadow:  8px 8px 16px #d1d9e6, 
+                -8px -8px 16px #ffffff;
+    border: 1px solid rgba(255,255,255,0.5);
+    transition: all 0.2s ease;
   }
 
-  /* ===== Total Card ===== */
+  /* Total Card */
   .total-card {
-    background: #ffffff;
-    border-radius: 16px;
-    padding: 24px;
+    padding: 30px 24px;
     text-align: center;
     cursor: pointer;
-    margin-bottom: 20px;
-    border: 1px solid #f1f5f9;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
-    transition: transform 0.2s;
+    margin-bottom: 24px;
   }
-  .total-card:active { transform: scale(0.98); }
-  .total-card .amount { font-size: 46px; font-weight: 800; margin-top: 4px; color: #1e293b; }
-  .total-card .sub { font-size: 12px; color: #64748b; margin-top: 8px; font-weight: 500; }
+  .total-card:active { 
+    box-shadow: inset 6px 6px 12px #d1d9e6, inset -6px -6px 12px #ffffff; 
+    transform: scale(0.98); 
+  }
+  .total-card .amount { font-size: 48px; font-weight: 800; margin-top: 4px; color: #1e293b; letter-spacing: -1px;}
+  .total-card .sub { font-size: 13px; color: #64748b; margin-top: 8px; font-weight: 600; }
 
   /* ===== Search Box ===== */
-  .search-box { margin-bottom: 20px; position: relative; }
+  .search-box { margin-bottom: 24px; position: relative; }
   .search-box input {
     width: 100%;
-    padding: 16px 16px 16px 46px;
-    border-radius: 14px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    padding: 16px 16px 16px 48px;
+    border-radius: 16px;
+    background: #f0f2f5;
+    border: none;
+    /* Inset 3D shadow for search */
+    box-shadow: inset 6px 6px 12px #d1d9e6, inset -6px -6px 12px #ffffff;
     color: #1e293b;
     font-size: 15px;
+    font-weight: 500;
     outline: none;
-    transition: border 0.3s;
   }
-  .search-box input:focus { border-color: #141b2d; }
   .search-icon {
     position: absolute;
-    left: 16px; top: 50%; transform: translateY(-50%);
+    left: 18px; top: 50%; transform: translateY(-50%);
     font-size: 18px; color: #94a3b8;
   }
 
-  /* ===== Person List (Card Style like Image) ===== */
-  .person-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+  /* ===== Person List (Compact & Premium) ===== */
+  .person-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 28px; }
   
   .person-item {
     display: flex; 
     justify-content: space-between; 
     align-items: center;
-    padding: 16px;
+    padding: 10px 16px; /* Slimmer padding for compact rows */
     border-radius: 16px;
-    background: #ffffff;
-    border: 1px solid #f1f5f9;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    background: #f0f2f5;
+    box-shadow:  6px 6px 12px #d1d9e6, 
+                -6px -6px 12px #ffffff;
     cursor: pointer;
-    transition: all 0.2s;
   }
-  .person-item:active { transform: scale(0.98); background: #f8fafc; }
+  .person-item:active { 
+    box-shadow: inset 4px 4px 8px #d1d9e6, inset -4px -4px 8px #ffffff; 
+    transform: scale(0.98); 
+  }
 
-  /* Added Pencil Icon and Box to match image layout */
   .person-left { display: flex; align-items: center; gap: 12px; }
+  
+  /* Smaller edit icon */
   .edit-icon {
-    width: 32px; height: 32px; border-radius: 50%;
-    background-color: #f1f5f9; display: flex; justify-content: center; align-items: center;
-    color: #64748b; font-size: 12px;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: #f0f2f5; 
+    box-shadow: inset 2px 2px 5px #d1d9e6, inset -2px -2px 5px #ffffff;
+    display: flex; justify-content: center; align-items: center;
+    color: #94a3b8; font-size: 11px;
   }
+  
+  /* Smaller avatar box */
   .avatar-box {
-    width: 48px; height: 48px; border-radius: 14px; background-color: #141b2d;
-    display: flex; justify-content: center; align-items: center; color: #ffffff; font-size: 20px;
+    width: 38px; height: 38px; border-radius: 12px; 
+    background-color: #141b2d;
+    display: flex; justify-content: center; align-items: center; 
+    color: #ffffff; font-size: 16px;
+    box-shadow: 2px 2px 6px rgba(20,27,45,0.3);
   }
 
-  .person-item .name { font-weight: 700; font-size: 16px; color: #1e293b; }
-  .person-item .amt { font-weight: 800; font-size: 18px; color: #1e293b; }
+  .person-item .name { font-weight: 700; font-size: 15px; color: #1e293b; }
+  .person-item .amt { font-weight: 800; font-size: 16px; color: #1e293b; }
 
   /* ===== Form ===== */
   .form-card {
-    background: #ffffff;
-    border-radius: 16px;
-    padding: 20px;
+    padding: 24px 20px;
     margin-bottom: 24px;
-    border: 1px solid #f1f5f9;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
   }
-  .form-card h3 { font-size: 16px; color: #1e293b; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;}
+  .form-card h3 { font-size: 16px; color: #1e293b; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; font-weight: 800;}
   
-  .row { display: flex; gap: 12px; margin-bottom: 14px; }
+  .row { display: flex; gap: 14px; margin-bottom: 16px; }
   
   /* 2 Amount Inputs */
-  .amount-inputs { display: flex; gap: 12px; margin-bottom: 14px; }
+  .amount-inputs { display: flex; gap: 14px; margin-bottom: 16px; }
   .input-group { flex: 1; position: relative; }
   .input-group label { 
     position: absolute; top: -8px; left: 12px; 
-    background: #ffffff; padding: 0 6px; 
-    font-size: 11px; font-weight: 600; color: #64748b; 
+    background: #f0f2f5; padding: 0 6px; 
+    font-size: 11px; font-weight: 700; color: #64748b; 
     z-index: 1;
   }
   .input-group input {
     width: 100%;
-    padding: 16px 12px;
-    border-radius: 12px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    padding: 16px 14px;
+    border-radius: 14px;
+    background: #f0f2f5;
+    border: 2px solid transparent; /* Transparent border to prevent layout shift */
+    box-shadow: inset 6px 6px 12px #d1d9e6, inset -6px -6px 12px #ffffff;
     color: #1e293b;
     font-size: 16px;
-    font-weight: 700;
+    font-weight: 800;
     outline: none;
   }
-  .input-group.diya input { border-color: #16a34a; color: #16a34a; }
+  .input-group.diya input { color: #16a34a; }
   .input-group.diya label { color: #16a34a; }
-  .input-group.liya input { border-color: #dc2626; color: #dc2626; }
+  .input-group.liya input { color: #dc2626; }
   .input-group.liya label { color: #dc2626; }
   
   .field { flex: 1; }
-  .field label { display: block; font-size: 11px; color: #64748b; font-weight: 600; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .field label { display: block; font-size: 11px; color: #64748b; font-weight: 700; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
   .field input {
     width: 100%;
-    padding: 14px 12px;
-    border-radius: 12px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    padding: 14px;
+    border-radius: 14px;
+    background: #f0f2f5;
+    border: none;
+    box-shadow: inset 6px 6px 12px #d1d9e6, inset -6px -6px 12px #ffffff;
     color: #1e293b;
     font-size: 15px;
+    font-weight: 500;
     outline: none;
   }
   .field input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0); opacity: 0.5; }
 
-  /* Exact Image Button Style */
+  /* Premium 3D Button */
   .btn-add {
-    width: 100%; padding: 16px;
-    border: none; border-radius: 12px;
-    background-color: #141b2d;
+    width: 100%; padding: 18px;
+    border: none; border-radius: 16px;
+    background: #141b2d;
     color: #ffffff; font-size: 16px; font-weight: 700;
+    box-shadow: 4px 4px 10px rgba(20,27,45,0.3), -2px -2px 6px rgba(255,255,255,0.8);
     cursor: pointer; transition: all 0.2s;
     margin-top: 8px;
+    letter-spacing: 0.5px;
   }
-  .btn-add:active { background-color: #1e2942; transform: scale(0.98); }
+  .btn-add:active { 
+    box-shadow: inset 4px 4px 10px rgba(0,0,0,0.2); 
+    transform: scale(0.98); 
+  }
 
   /* Backup / Restore Section */
   .data-actions {
-    display: flex; gap: 12px; margin-top: 24px; margin-bottom: 20px;
+    display: flex; gap: 14px; margin-top: 24px; margin-bottom: 20px;
   }
   .btn-small {
-    flex: 1; padding: 12px;
-    border: 1px solid #e2e8f0; border-radius: 10px;
-    background: #ffffff;
-    color: #64748b; font-size: 13px; font-weight: 600;
+    flex: 1; padding: 14px;
+    border: none; border-radius: 14px;
+    background: #f0f2f5;
+    color: #64748b; font-size: 13px; font-weight: 700;
+    box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
     cursor: pointer; transition: all 0.2s;
     display: flex; justify-content: center; align-items: center; gap: 6px;
   }
-  .btn-small:active { background: #f8fafc; color: #1e293b; }
+  .btn-small:active { 
+    box-shadow: inset 4px 4px 8px #d1d9e6, inset -4px -4px 8px #ffffff; 
+    color: #1e293b; 
+  }
   .btn-small input[type="file"] { display: none; }
 
   /* Colors */
@@ -202,8 +216,8 @@
   /* ===== MODAL (History Page) ===== */
   .modal-overlay {
     position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(20, 27, 45, 0.6);
-    backdrop-filter: blur(4px);
+    background: rgba(240, 242, 245, 0.8);
+    backdrop-filter: blur(8px);
     display: none; justify-content: center; align-items: center;
     z-index: 1000; padding: 16px;
     opacity: 0; transition: opacity 0.3s;
@@ -211,94 +225,89 @@
   .modal-overlay.open { display: flex; opacity: 1; }
   
   .modal-content {
-    background: #ffffff;
+    background: #f0f2f5;
     width: 100%; max-width: 650px;
     max-height: 90vh;
-    border-radius: 20px;
+    border-radius: 24px;
     display: flex; flex-direction: column;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-    border: 1px solid #e2e8f0;
+    box-shadow: 10px 10px 30px rgba(0,0,0,0.1), -10px -10px 30px #ffffff;
     overflow: hidden;
     transform: translateY(20px); transition: transform 0.3s;
   }
   .modal-overlay.open .modal-content { transform: translateY(0); }
 
   .modal-header {
-    padding: 20px; border-bottom: 1px solid #e2e8f0;
+    padding: 20px 24px; border-bottom: 1px solid rgba(255,255,255,0.5);
     display: flex; justify-content: space-between; align-items: flex-start;
   }
   .modal-title { font-size: 20px; font-weight: 800; color: #1e293b; display: flex; align-items: center; gap: 8px; }
-  .modal-sub { font-size: 12px; color: #64748b; margin-top: 6px; }
+  .modal-sub { font-size: 13px; color: #64748b; margin-top: 6px; font-weight: 500;}
   .close-btn {
-    background: #f1f5f9; border: none; color: #64748b;
+    background: #f0f2f5; border: none; color: #64748b;
     width: 36px; height: 36px; border-radius: 50%;
     font-size: 18px; cursor: pointer;
     display: flex; justify-content: center; align-items: center;
+    box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
   }
-  .close-btn:active { color: #1e293b; transform: scale(0.95); }
+  .close-btn:active { box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff; color: #1e293b; }
 
   /* Table Design */
   .table-wrap {
     padding: 0; overflow-y: auto; flex: 1;
-    background: #ffffff;
+    background: #f0f2f5;
   }
   table { width: 100%; border-collapse: collapse; text-align: left; }
   th {
-    background: #f8fafc; position: sticky; top: 0;
-    padding: 14px 16px; font-size: 12px; font-weight: 700;
+    background: #f0f2f5; position: sticky; top: 0;
+    padding: 14px 16px; font-size: 12px; font-weight: 800;
     color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;
     z-index: 10;
+    border-bottom: 1px solid #d1d9e6;
   }
-  td { padding: 14px 16px; border-bottom: 1px solid #f1f5f9; font-size: 14px; vertical-align: top; }
+  td { padding: 14px 16px; border-bottom: 1px solid rgba(209, 217, 230, 0.5); font-size: 14px; vertical-align: top; }
   tr:last-child td { border-bottom: none; }
   
-  .table-date { font-size: 12px; color: #64748b; white-space: nowrap; }
+  .table-date { font-size: 12px; color: #64748b; white-space: nowrap; font-weight: 500;}
   .table-name { font-weight: 700; color: #1e293b; }
   
   /* New Description Row Style */
   .desc-row td {
-    padding-top: 0; padding-bottom: 14px; border-bottom: 1px solid #f1f5f9;
+    padding-top: 0; padding-bottom: 14px; border-bottom: 1px solid rgba(209, 217, 230, 0.5);
     font-size: 12px; color: #64748b;
     font-style: italic;
   }
   .desc-row:last-child td { border-bottom: none; }
 
-  .amt-diya { color: #16a34a; font-weight: 700; font-size: 15px; }
-  .amt-liya { color: #dc2626; font-weight: 700; font-size: 15px; }
+  .amt-diya { color: #16a34a; font-weight: 800; font-size: 15px; }
+  .amt-liya { color: #dc2626; font-weight: 800; font-size: 15px; }
   
-  .action-btns { display: flex; gap: 6px; justify-content: flex-end; }
+  .action-btns { display: flex; gap: 8px; justify-content: flex-end; }
   .icon-btn {
-    background: #f1f5f9; border: none; color: #64748b;
-    width: 28px; height: 28px; border-radius: 8px;
-    font-size: 13px; cursor: pointer;
+    background: #f0f2f5; border: none; color: #64748b;
+    width: 32px; height: 32px; border-radius: 10px;
+    font-size: 14px; cursor: pointer;
     display: flex; justify-content: center; align-items: center;
+    box-shadow: 2px 2px 5px #d1d9e6, -2px -2px 5px #ffffff;
     transition: all 0.2s;
   }
-  .icon-btn:hover { background: #e2e8f0; color: #1e293b; }
-  .icon-btn.edit:hover { color: #16a34a; background: rgba(22, 163, 74, 0.1); }
-  .icon-btn.del { background: rgba(220, 38, 38, 0.1); color: #dc2626; }
-  .icon-btn.del:hover { background: rgba(220, 38, 38, 0.2); }
+  .icon-btn:active { box-shadow: inset 2px 2px 5px #d1d9e6, inset -2px -2px 5px #ffffff; }
+  .icon-btn.edit:hover { color: #16a34a; }
+  .icon-btn.del { color: #dc2626; }
 
-  .empty-state { padding: 40px 20px; text-align: center; color: #94a3b8; font-size: 14px; }
+  .empty-state { padding: 40px 20px; text-align: center; color: #94a3b8; font-size: 14px; font-weight: 500;}
 </style>
 </head>
 <body>
 
-<!-- Added Header to match image (No logic changed, just visual wrapper) -->
+<!-- Top Header Cleaned -->
 <div class="app-header">
-    <div>
-        <div class="app-header-title">Billing & Ledger</div>
-        <div class="app-header-sub">Shop • Personal • Doctors • v22</div>
-    </div>
-    <button class="backup-btn-top" onclick="backupData()">
-        ⬇️ Backup
-    </button>
+    <div class="app-header-title">Personal Ledger</div>
 </div>
 
 <div class="container">
 
   <!-- Total Amount Card -->
-  <div class="total-card" id="totalCard" onclick="openHistory('TOTAL')">
+  <div class="premium-card total-card" id="totalCard" onclick="openHistory('TOTAL')">
     <div class="amount" id="totalAmount">₹0</div>
     <div class="sub" id="totalSub">Hisaab dekhne ke liye click karein</div>
   </div>
@@ -313,7 +322,7 @@
   <div class="person-list" id="personList"></div>
 
   <!-- Entry Form -->
-  <div class="form-card">
+  <div class="premium-card form-card">
     <h3 id="formTitle">➕ Nayi Entry Daalein</h3>
     
     <!-- Hidden input for editing -->
@@ -352,7 +361,7 @@
     <button class="btn-add" id="addBtn">Entry Add Karein</button>
   </div>
 
-  <!-- Backup & Restore -->
+  <!-- Backup & Restore (Only bottom buttons now) -->
   <div class="data-actions">
     <button class="btn-small" onclick="backupData()">
       ⬇️ Backup
@@ -397,7 +406,7 @@
 </div>
 
 <script>
-// ===== State =====
+// ===== State (Aapka logic waisa hi hai, koi change nahi) =====
 let entries = JSON.parse(localStorage.getItem('udhaarEntries3D') || '[]');
 let currentFilter = null; 
 
@@ -456,7 +465,7 @@ function renderHome() {
     return;
   }
 
-  // Design changed to match image layout (Pencil + Avatar Box + Text)
+  // Render compact premium cards
   list.innerHTML = persons.map(p => {
     const cls = p.net > 0 ? 'text-green' : (p.net < 0 ? 'text-red' : 'text-yellow');
     const sign = p.net > 0 ? '' : (p.net < 0 ? '-' : '');
@@ -472,7 +481,7 @@ function renderHome() {
   }).join('');
 }
 
-// ===== Add / Edit Entry =====
+// ===== Add / Edit Entry (Logic untouched) =====
 document.getElementById('addBtn').addEventListener('click', () => {
   const diya = parseFloat(document.getElementById('amountDiya').value) || 0;
   const liya = parseFloat(document.getElementById('amountLiya').value) || 0;
@@ -485,17 +494,14 @@ document.getElementById('addBtn').addEventListener('click', () => {
   if (diya <= 0 && liya <= 0) { alert('Diya ya Liya amount daalein!'); return; }
 
   if (editId) {
-    // Update existing
     const index = entries.findIndex(e => e.id == editId);
     if (index !== -1) {
       entries[index] = { ...entries[index], diya, liya, name, desc, date };
     }
-    // Reset edit mode
     document.getElementById('editId').value = '';
     document.getElementById('addBtn').textContent = 'Entry Add Karein';
     document.getElementById('formTitle').textContent = '➕ Nayi Entry Daalein';
   } else {
-    // Add new
     entries.push({
       id: Date.now() + Math.floor(Math.random()*1000),
       diya, liya, name, desc, date
@@ -503,8 +509,6 @@ document.getElementById('addBtn').addEventListener('click', () => {
   }
   
   save();
-
-  // Reset form
   document.getElementById('amountDiya').value = '';
   document.getElementById('amountLiya').value = '';
   document.getElementById('nameInput').value = '';
@@ -517,7 +521,7 @@ document.getElementById('addBtn').addEventListener('click', () => {
   }
 });
 
-// ===== History Modal Logic =====
+// ===== History Modal Logic (Untouched) =====
 function openHistory(filter) {
   currentFilter = filter;
   const modal = document.getElementById('historyModal');
@@ -538,7 +542,6 @@ function openHistory(filter) {
 function closeHistory() {
   document.getElementById('historyModal').classList.remove('open');
   document.body.style.overflow = '';
-  // Modal band karte waqt agar edit mode chal raha ho to reset kardo
   document.getElementById('editId').value = '';
   document.getElementById('addBtn').textContent = 'Entry Add Karein';
   document.getElementById('formTitle').textContent = '➕ Nayi Entry Daalein';
@@ -567,7 +570,6 @@ function renderHistory(filter) {
   
   empty.style.display = 'none';
 
-  // Naya Design: Description alag row mein aayega full width
   tbody.innerHTML = filtered.map(e => {
     let rows = `<tr>
       <td class="table-date">${formatDate(e.date)}</td>
@@ -582,7 +584,6 @@ function renderHistory(filter) {
       </td>
     </tr>`;
     
-    // Agar description hai to uske liye alag row add karo
     if (e.desc) {
       rows += `<tr class="desc-row">
         <td></td>
@@ -593,29 +594,26 @@ function renderHistory(filter) {
   }).join('');
 }
 
-// ===== Edit Function =====
+// ===== Edit Function (Untouched) =====
 function editEntry(id) {
   const entry = entries.find(e => e.id === id);
   if (!entry) return;
 
-  // Form mein data fill karo
   document.getElementById('amountDiya').value = entry.diya || '';
   document.getElementById('amountLiya').value = entry.liya || '';
   document.getElementById('nameInput').value = entry.name;
   document.getElementById('descInput').value = entry.desc || '';
   document.getElementById('dateInput').value = entry.date || todayStr();
   
-  // Edit mode set karo
   document.getElementById('editId').value = entry.id;
   document.getElementById('addBtn').textContent = 'Update Karein';
   document.getElementById('formTitle').textContent = '✎ Entry Edit Karein';
 
-  // Modal band karo aur form par scroll karo
   closeHistory();
   document.querySelector('.form-card').scrollIntoView({ behavior: 'smooth' });
 }
 
-// ===== Delete Function =====
+// ===== Delete Function (Untouched) =====
 function deleteEntry(id) {
   if(confirm('Kya aap is entry ko delete karna chahte hain?')) {
     entries = entries.filter(e => e.id !== id);
@@ -625,7 +623,7 @@ function deleteEntry(id) {
   }
 }
 
-// ===== Backup & Restore =====
+// ===== Backup & Restore (Untouched) =====
 function backupData() {
   if(entries.length === 0) { alert('Backup ke liye koi data nahi hai.'); return; }
   const dataStr = JSON.stringify(entries, null, 2);
@@ -661,7 +659,6 @@ function restoreData(event) {
     } catch (err) {
       alert('File padhne mein error aayi.');
     }
-    // Reset input so same file can be selected again
     event.target.value = '';
   };
   reader.readAsText(file);
