@@ -40,12 +40,12 @@
     transition: transform 0.2s;
   }
   .total-card:active { transform: scale(0.98); }
-  .total-card .label { font-size: 14px; color: #8b8b9f; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
-  .total-card .amount { font-size: 42px; font-weight: 800; margin-top: 8px; }
-  .total-card .sub { font-size: 12px; color: #6a6a80; margin-top: 8px; }
+  /* .label hata diya gaya hai */
+  .total-card .amount { font-size: 46px; font-weight: 800; margin-top: 4px; }
+  .total-card .sub { font-size: 12px; color: #6a6a80; margin-top: 8px; font-weight: 500; }
 
   /* Search Box */
-  .search-box { margin-bottom: 20px; }
+  .search-box { margin-bottom: 20px; position: relative; }
   .search-box input {
     width: 100%;
     padding: 16px 16px 16px 46px;
@@ -136,6 +136,22 @@
   }
   .btn-add:active { box-shadow: inset 4px 4px 8px #0a0a10, inset -4px -4px 8px #242436; transform: scale(0.98); }
 
+  /* Backup / Restore Section */
+  .data-actions {
+    display: flex; gap: 12px; margin-top: 24px; margin-bottom: 20px;
+  }
+  .btn-small {
+    flex: 1; padding: 12px;
+    border: none; border-radius: 10px;
+    background: #1c1c2b;
+    color: #8b8b9f; font-size: 13px; font-weight: 600;
+    box-shadow:  3px 3px 6px #0a0a10, -3px -3px 6px #242436;
+    cursor: pointer; transition: all 0.2s;
+    display: flex; justify-content: center; align-items: center; gap: 6px;
+  }
+  .btn-small:active { box-shadow: inset 3px 3px 6px #0a0a10, inset -3px -3px 6px #242436; color: #fff; }
+  .btn-small input[type="file"] { display: none; }
+
   /* Colors */
   .text-green { color: #4ade80 !important; }
   .text-red { color: #ff5c5c !important; }
@@ -192,24 +208,35 @@
     color: #8b8b9f; text-transform: uppercase; letter-spacing: 0.5px;
     z-index: 10;
   }
-  td { padding: 14px 16px; border-bottom: 1px solid #2a2a3e; font-size: 14px; vertical-align: middle; }
+  td { padding: 14px 16px; border-bottom: 1px solid #2a2a3e; font-size: 14px; vertical-align: top; }
   tr:last-child td { border-bottom: none; }
   
   .table-date { font-size: 12px; color: #8b8b9f; white-space: nowrap; }
   .table-name { font-weight: 700; color: #e2e2eb; }
-  .table-desc { font-size: 12px; color: #8b8b9f; margin-top: 4px; display: block; }
-  .amt-diya { color: #4ade80; font-weight: 700; }
-  .amt-liya { color: #ff5c5c; font-weight: 700; }
   
-  .del-btn {
-    background: rgba(255, 92, 92, 0.1); border: none; color: #ff5c5c;
+  /* New Description Row Style */
+  .desc-row td {
+    padding-top: 0; padding-bottom: 14px; border-bottom: 1px solid #2a2a3e;
+    font-size: 12px; color: #8b8b9f;
+    font-style: italic;
+  }
+  .desc-row:last-child td { border-bottom: none; }
+
+  .amt-diya { color: #4ade80; font-weight: 700; font-size: 15px; }
+  .amt-liya { color: #ff5c5c; font-weight: 700; font-size: 15px; }
+  
+  .action-btns { display: flex; gap: 6px; justify-content: flex-end; }
+  .icon-btn {
+    background: rgba(255, 255, 255, 0.05); border: none; color: #8b8b9f;
     width: 28px; height: 28px; border-radius: 8px;
-    font-size: 14px; cursor: pointer;
+    font-size: 13px; cursor: pointer;
     display: flex; justify-content: center; align-items: center;
     transition: all 0.2s;
   }
-  .del-btn:hover { background: rgba(255, 92, 92, 0.2); }
-  .del-btn:active { transform: scale(0.9); }
+  .icon-btn:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+  .icon-btn.edit:hover { color: #4ade80; background: rgba(74, 222, 128, 0.1); }
+  .icon-btn.del { background: rgba(255, 92, 92, 0.1); color: #ff5c5c; }
+  .icon-btn.del:hover { background: rgba(255, 92, 92, 0.2); }
 
   .empty-state { padding: 40px 20px; text-align: center; color: #6a6a80; font-size: 14px; }
 </style>
@@ -217,15 +244,15 @@
 <body>
 <div class="container">
 
-  <!-- Total Amount Card (Clickable) -->
+  <!-- Total Amount Card -->
   <div class="card-3d total-card" id="totalCard" onclick="openHistory('TOTAL')">
-    <div class="label">Mera Total Udhaar</div>
+    <!-- Top Label Removed -->
     <div class="amount" id="totalAmount">₹0</div>
     <div class="sub" id="totalSub">Hisaab dekhne ke liye click karein</div>
   </div>
 
   <!-- Search -->
-  <div class="search-box" style="position:relative;">
+  <div class="search-box">
     <span class="search-icon">🔍</span>
     <input type="text" id="searchInput" placeholder="Kisi ka naam search karein...">
   </div>
@@ -235,7 +262,10 @@
 
   <!-- Entry Form -->
   <div class="card-3d form-card">
-    <h3>➕ Nayi Entry Daalein</h3>
+    <h3 id="formTitle">➕ Nayi Entry Daalein</h3>
+    
+    <!-- Hidden input for editing -->
+    <input type="hidden" id="editId">
     
     <!-- 2 Separate Amount Columns -->
     <div class="amount-inputs">
@@ -270,6 +300,17 @@
     <button class="btn-add" id="addBtn">Entry Add Karein</button>
   </div>
 
+  <!-- Backup & Restore -->
+  <div class="data-actions">
+    <button class="btn-small" onclick="backupData()">
+      ⬇️ Backup
+    </button>
+    <label class="btn-small" style="margin:0;">
+      ⬆️ Restore
+      <input type="file" id="restoreFile" accept=".json" onchange="restoreData(event)">
+    </label>
+  </div>
+
 </div>
 
 <!-- ===== History Modal (2nd Page) ===== -->
@@ -288,7 +329,7 @@
         <thead>
           <tr>
             <th>Date</th>
-            <th>Name / Details</th>
+            <th>Name</th>
             <th>Diya (+)</th>
             <th>Liya (-)</th>
             <th></th>
@@ -306,7 +347,7 @@
 <script>
 // ===== State =====
 let entries = JSON.parse(localStorage.getItem('udhaarEntries3D') || '[]');
-let currentFilter = null; // null = show persons list, 'TOTAL' = total history, 'Name' = specific person
+let currentFilter = null; 
 
 // ===== Helpers =====
 const fmt = n => '₹' + Math.abs(n).toLocaleString('en-IN');
@@ -341,20 +382,14 @@ function getOverallTotal() {
 
 // ===== Render Home Page =====
 function renderHome() {
-  // Total
   const total = getOverallTotal();
   const el = document.getElementById('totalAmount');
   el.textContent = fmt(total);
   
-  if (total > 0) {
-    el.className = 'amount text-green';
-  } else if (total < 0) {
-    el.className = 'amount text-red';
-  } else {
-    el.className = 'amount text-yellow';
-  }
+  if (total > 0) el.className = 'amount text-green';
+  else if (total < 0) el.className = 'amount text-red';
+  else el.className = 'amount text-yellow';
 
-  // Persons List
   const list = document.getElementById('personList');
   const search = document.getElementById('searchInput').value.trim().toLowerCase();
   const map = getPersonMap();
@@ -380,21 +415,36 @@ function renderHome() {
   }).join('');
 }
 
-// ===== Add Entry =====
+// ===== Add / Edit Entry =====
 document.getElementById('addBtn').addEventListener('click', () => {
   const diya = parseFloat(document.getElementById('amountDiya').value) || 0;
   const liya = parseFloat(document.getElementById('amountLiya').value) || 0;
   const name = document.getElementById('nameInput').value.trim();
   const desc = document.getElementById('descInput').value.trim();
   let date = document.getElementById('dateInput').value || todayStr();
+  const editId = document.getElementById('editId').value;
 
   if (!name) { alert('Naam likhein!'); return; }
   if (diya <= 0 && liya <= 0) { alert('Diya ya Liya amount daalein!'); return; }
 
-  entries.push({
-    id: Date.now() + Math.floor(Math.random()*1000),
-    diya, liya, name, desc, date
-  });
+  if (editId) {
+    // Update existing
+    const index = entries.findIndex(e => e.id == editId);
+    if (index !== -1) {
+      entries[index] = { ...entries[index], diya, liya, name, desc, date };
+    }
+    // Reset edit mode
+    document.getElementById('editId').value = '';
+    document.getElementById('addBtn').textContent = 'Entry Add Karein';
+    document.getElementById('formTitle').textContent = '➕ Nayi Entry Daalein';
+  } else {
+    // Add new
+    entries.push({
+      id: Date.now() + Math.floor(Math.random()*1000),
+      diya, liya, name, desc, date
+    });
+  }
+  
   save();
 
   // Reset form
@@ -405,7 +455,6 @@ document.getElementById('addBtn').addEventListener('click', () => {
   document.getElementById('dateInput').value = todayStr();
 
   renderHome();
-  // Agar modal khula hai to usko bhi refresh karo
   if (document.getElementById('historyModal').classList.contains('open')) {
     renderHistory(currentFilter);
   }
@@ -416,7 +465,6 @@ function openHistory(filter) {
   currentFilter = filter;
   const modal = document.getElementById('historyModal');
   
-  // Title set karo
   if (filter === 'TOTAL') {
     document.getElementById('modalTitle').textContent = 'Overall History';
     document.getElementById('modalSub').textContent = 'Saari entries ki poori list';
@@ -427,12 +475,16 @@ function openHistory(filter) {
 
   renderHistory(filter);
   modal.classList.add('open');
-  document.body.style.overflow = 'hidden'; // Prevent background scroll
+  document.body.style.overflow = 'hidden'; 
 }
 
 function closeHistory() {
   document.getElementById('historyModal').classList.remove('open');
   document.body.style.overflow = '';
+  // Modal band karte waqt agar edit mode chal raha ho to reset kardo
+  document.getElementById('editId').value = '';
+  document.getElementById('addBtn').textContent = 'Entry Add Karein';
+  document.getElementById('formTitle').textContent = '➕ Nayi Entry Daalein';
 }
 
 function closeModal(event) {
@@ -448,7 +500,6 @@ function renderHistory(filter) {
     filtered = filtered.filter(e => e.name === filter);
   }
   
-  // Sort by date newest first
   filtered.sort((a,b) => (b.date || '').localeCompare(a.date || '') || b.id - a.id);
 
   if (filtered.length === 0) {
@@ -459,22 +510,55 @@ function renderHistory(filter) {
   
   empty.style.display = 'none';
 
+  // Naya Design: Description alag row mein aayega full width
   tbody.innerHTML = filtered.map(e => {
-    return `<tr>
+    let rows = `<tr>
       <td class="table-date">${formatDate(e.date)}</td>
-      <td>
-        <div class="table-name">${escapeHtml(e.name)}</div>
-        ${e.desc ? `<span class="table-desc">${escapeHtml(e.desc)}</span>` : ''}
-      </td>
+      <td class="table-name">${escapeHtml(e.name)}</td>
       <td class="amt-diya">${e.diya ? '+' + fmt(e.diya) : '-'}</td>
       <td class="amt-liya">${e.liya ? '-' + fmt(e.liya) : '-'}</td>
       <td>
-        <button class="del-btn" onclick="deleteEntry(${e.id})">✕</button>
+        <div class="action-btns">
+          <button class="icon-btn edit" onclick="editEntry(${e.id})" title="Edit">✎</button>
+          <button class="icon-btn del" onclick="deleteEntry(${e.id})" title="Delete">✕</button>
+        </div>
       </td>
     </tr>`;
+    
+    // Agar description hai to uske liye alag row add karo
+    if (e.desc) {
+      rows += `<tr class="desc-row">
+        <td></td>
+        <td colspan="4">${escapeHtml(e.desc)}</td>
+      </tr>`;
+    }
+    return rows;
   }).join('');
 }
 
+// ===== Edit Function =====
+function editEntry(id) {
+  const entry = entries.find(e => e.id === id);
+  if (!entry) return;
+
+  // Form mein data fill karo
+  document.getElementById('amountDiya').value = entry.diya || '';
+  document.getElementById('amountLiya').value = entry.liya || '';
+  document.getElementById('nameInput').value = entry.name;
+  document.getElementById('descInput').value = entry.desc || '';
+  document.getElementById('dateInput').value = entry.date || todayStr();
+  
+  // Edit mode set karo
+  document.getElementById('editId').value = entry.id;
+  document.getElementById('addBtn').textContent = 'Update Karein';
+  document.getElementById('formTitle').textContent = '✎ Entry Edit Karein';
+
+  // Modal band karo aur form par scroll karo
+  closeHistory();
+  document.querySelector('.form-card').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ===== Delete Function =====
 function deleteEntry(id) {
   if(confirm('Kya aap is entry ko delete karna chahte hain?')) {
     entries = entries.filter(e => e.id !== id);
@@ -482,6 +566,48 @@ function deleteEntry(id) {
     renderHome();
     renderHistory(currentFilter);
   }
+}
+
+// ===== Backup & Restore =====
+function backupData() {
+  if(entries.length === 0) { alert('Backup ke liye koi data nahi hai.'); return; }
+  const dataStr = JSON.stringify(entries, null, 2);
+  const blob = new Blob([dataStr], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `udhaar_backup_${todayStr()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function restoreData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const importedData = JSON.parse(e.target.result);
+      if (Array.isArray(importedData)) {
+        if(confirm('Kya aap wakai purana data mita kar naya restore karna chahte hain?')) {
+          entries = importedData;
+          save();
+          renderHome();
+          alert('Data successfully restore ho gaya!');
+        }
+      } else {
+        alert('Invalid file format.');
+      }
+    } catch (err) {
+      alert('File padhne mein error aayi.');
+    }
+    // Reset input so same file can be selected again
+    event.target.value = '';
+  };
+  reader.readAsText(file);
 }
 
 // Search logic
