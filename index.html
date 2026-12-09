@@ -11,7 +11,7 @@
   
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #f3f5f8; /* Clean soft light-gray background like Pic 1 */
+    background-color: #f3f5f8;
     color: #0f172a;
     min-height: 100vh;
     padding: 0;
@@ -20,7 +20,7 @@
 
   .container { max-width: 600px; margin: 0 auto; padding: 0 16px; }
 
-  /* ===== Top Header (Exact Pic 1 Style) ===== */
+  /* ===== Top Header ===== */
   .app-header {
     background-color: #0f172a;
     color: #ffffff;
@@ -36,24 +36,33 @@
   .app-header-title { font-size: 22px; font-weight: 800; letter-spacing: -0.4px; }
   .app-header-sub { font-size: 12px; color: #94a3b8; margin-top: 4px; font-weight: 500; }
 
-  /* Header Backup Pill Button like Pic 1 */
-  .header-backup-btn {
-    background: rgba(255, 255, 255, 0.12);
+  /* Personal Account header button (right side, next to title) */
+  .header-pa-btn {
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.32);
     color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    padding: 8px 14px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: 14px;
     cursor: pointer;
     display: flex;
-    align-items: center;
-    gap: 5px;
-    transition: background 0.2s;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    transition: background 0.2s, transform 0.15s;
+    flex-shrink: 0;
   }
-  .header-backup-btn:active { background: rgba(255, 255, 255, 0.22); }
+  .header-pa-btn:active { background: rgba(56, 189, 248, 0.26); transform: scale(0.97); }
+  .header-pa-top {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 11px; font-weight: 700; color: #7dd3fc;
+    letter-spacing: 0.3px;
+  }
+  .header-pa-bal { font-size: 15px; font-weight: 800; letter-spacing: -0.3px; }
+  .header-pa-bal.pos { color: #4ade80; }
+  .header-pa-bal.neg { color: #f87171; }
+  .header-pa-bal.zero { color: #cbd5e1; }
 
-  /* ===== Clean White Card Base (Exact Pic 1 Look) ===== */
+  /* ===== Clean White Card Base ===== */
   .clean-card {
     background: #ffffff;
     border-radius: 18px;
@@ -62,32 +71,33 @@
     transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
 
-  /* Total Card */
+  /* Total Card (height reduced) */
   .total-card {
-    padding: 22px 20px;
+    padding: 16px 20px;
     text-align: center;
     cursor: pointer;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
   .total-card:active { transform: scale(0.985); background: #fafbfc; }
   .total-label {
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.8px;
     color: #64748b;
     text-transform: uppercase;
   }
   .total-card .amount {
-    font-size: 40px;
+    font-size: 28px;
     font-weight: 800;
-    margin-top: 4px;
+    margin-top: 2px;
     color: #0f172a;
-    letter-spacing: -1px;
+    letter-spacing: -0.6px;
+    line-height: 1.1;
   }
   .total-card .sub {
-    font-size: 12px;
+    font-size: 11px;
     color: #64748b;
-    margin-top: 6px;
+    margin-top: 4px;
     font-weight: 500;
   }
 
@@ -114,7 +124,7 @@
     font-size: 15px; color: #94a3b8;
   }
 
-  /* ===== Person List (Exact Pic 1 Card Proportions) ===== */
+  /* ===== Person List ===== */
   .person-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
   
   .person-item {
@@ -133,7 +143,6 @@
 
   .person-left { display: flex; align-items: center; gap: 12px; }
   
-  /* Circular soft edit badge like Pic 1 */
   .edit-icon {
     width: 32px; height: 32px; border-radius: 50%;
     background: #f1f5f9;
@@ -143,7 +152,6 @@
     flex-shrink: 0;
   }
   
-  /* Rounded square dark icon container like Pic 1 */
   .avatar-box {
     width: 46px; height: 46px; border-radius: 14px; 
     background-color: #0f172a;
@@ -184,7 +192,6 @@
   
   .row { display: flex; gap: 12px; margin-bottom: 14px; }
   
-  /* 2 Amount Inputs */
   .amount-inputs { display: flex; gap: 12px; margin-bottom: 14px; }
   .input-group { flex: 1; position: relative; }
   .input-group label { 
@@ -235,7 +242,6 @@
   }
   .field input:focus { background: #ffffff; border-color: #0f172a; }
 
-  /* Primary Action Button (Exact Pic 1 Bottom Dark Button) */
   .btn-add {
     width: 100%; padding: 16px;
     border: none; border-radius: 14px;
@@ -247,7 +253,6 @@
   }
   .btn-add:active { transform: scale(0.985); opacity: 0.92; }
 
-  /* Backup / Restore Section */
   .data-actions {
     display: flex; gap: 12px; margin-top: 16px; margin-bottom: 20px;
   }
@@ -268,7 +273,7 @@
   .text-red { color: #dc2626 !important; }
   .text-dark { color: #0f172a !important; }
 
-  /* ===== MODAL (History Page) ===== */
+  /* ===== MODAL ===== */
   .modal-overlay {
     position: fixed; top: 0; left: 0; width: 100%; height: 100%;
     background: rgba(15, 23, 42, 0.45);
@@ -306,6 +311,69 @@
     display: flex; justify-content: center; align-items: center;
   }
   .close-btn:active { background: #e2e8f0; color: #0f172a; }
+
+  /* Personal Account: inline add form inside modal */
+  .pa-modal-body { flex: 1; overflow-y: auto; }
+  .pa-inline-form {
+    padding: 16px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+  }
+  .pa-inline-form h4 {
+    font-size: 13px; font-weight: 700; color: #0f172a;
+    margin-bottom: 10px;
+  }
+  .pa-form-row { display: flex; gap: 10px; margin-bottom: 10px; }
+  .pa-form-row .input-group { flex: 1; }
+  .pa-form-row .input-group input {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 11px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    width: 100%;
+    outline: none;
+  }
+  .pa-form-row .input-group input:focus { border-color: #0f172a; }
+  .pa-form-row .input-group label {
+    position: static;
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: #64748b;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 0;
+    background: transparent;
+  }
+  .pa-form-full { margin-bottom: 10px; }
+  .pa-form-full input {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: 500;
+    outline: none;
+  }
+  .pa-form-full input:focus { border-color: #0f172a; }
+  .pa-add-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+  .pa-add-btn:active { opacity: 0.9; }
 
   /* Table Design */
   .table-wrap {
@@ -348,22 +416,39 @@
   .icon-btn.del { color: #dc2626; }
 
   .empty-state { padding: 36px 20px; text-align: center; color: #94a3b8; font-size: 14px; font-weight: 500; }
+
+  /* PA summary strip inside modal */
+  .pa-summary {
+    display: flex; gap: 10px;
+    padding: 14px 20px;
+    background: #0f172a;
+    color: #ffffff;
+  }
+  .pa-sum-item { flex: 1; text-align: center; }
+  .pa-sum-label { font-size: 10px; color: #94a3b8; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+  .pa-sum-val { font-size: 15px; font-weight: 800; margin-top: 3px; }
+  .pa-sum-val.g { color: #4ade80; }
+  .pa-sum-val.r { color: #f87171; }
+  .pa-sum-val.w { color: #e2e8f0; }
 </style>
 </head>
 <body>
 
-<!-- Top Header (Matches Pic 1) -->
+<!-- Top Header: Personal Account button placed right next to title -->
 <div class="app-header">
   <div>
     <div class="app-header-title">Personal Ledger</div>
     <div class="app-header-sub">Apna personal hisaab</div>
   </div>
-  <button class="header-backup-btn" onclick="backupData()">↓ Backup</button>
+  <button class="header-pa-btn" onclick="openPersonalAccount()">
+    <span class="header-pa-top">👤 Personal Account</span>
+    <span class="header-pa-bal" id="paBalance">₹0</span>
+  </button>
 </div>
 
 <div class="container">
 
-  <!-- Total Amount Card -->
+  <!-- Total Amount Card (smaller height) -->
   <div class="clean-card total-card" id="totalCard" onclick="openHistory('TOTAL')">
     <div class="total-label" id="totalLabel">TOTAL BAAKI</div>
     <div class="amount" id="totalAmount">₹0</div>
@@ -385,7 +470,6 @@
     
     <input type="hidden" id="editId">
     
-    <!-- 2 Separate Amount Columns -->
     <div class="amount-inputs">
       <div class="input-group diya">
         <label>Amount Diya (+)</label>
@@ -431,7 +515,7 @@
 
 </div>
 
-<!-- ===== History Modal (2nd Page) ===== -->
+<!-- ===== History Modal ===== -->
 <div class="modal-overlay" id="historyModal" onclick="closeModal(event)">
   <div class="modal-content" onclick="event.stopPropagation()">
     <div class="modal-header">
@@ -460,9 +544,75 @@
   </div>
 </div>
 
+<!-- ===== Personal Account Modal (new page) ===== -->
+<div class="modal-overlay" id="paModal" onclick="closePAModal(event)">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">👤 Personal Account</div>
+        <div class="modal-sub">Apni personal entries manage karein</div>
+      </div>
+      <button class="close-btn" onclick="closePAModal()">✕</button>
+    </div>
+
+    <!-- Summary strip -->
+    <div class="pa-summary">
+      <div class="pa-sum-item">
+        <div class="pa-sum-label">Diya (+)</div>
+        <div class="pa-sum-val g" id="paSumDiya">₹0</div>
+      </div>
+      <div class="pa-sum-item">
+        <div class="pa-sum-label">Liya (-)</div>
+        <div class="pa-sum-val r" id="paSumLiya">₹0</div>
+      </div>
+      <div class="pa-sum-item">
+        <div class="pa-sum-label">Balance</div>
+        <div class="pa-sum-val w" id="paSumBal">₹0</div>
+      </div>
+    </div>
+
+    <div class="pa-modal-body">
+      <!-- Inline add form for personal entries -->
+      <div class="pa-inline-form">
+        <h4>+ Nayi Personal Entry</h4>
+        <div class="pa-form-row">
+          <div class="input-group">
+            <label style="color:#16a34a;">Diya (+)</label>
+            <input type="number" id="paDiya" placeholder="0" min="0">
+          </div>
+          <div class="input-group">
+            <label style="color:#dc2626;">Liya (-)</label>
+            <input type="number" id="paLiya" placeholder="0" min="0">
+          </div>
+        </div>
+        <div class="pa-form-full">
+          <input type="text" id="paDesc" placeholder="Description (kis liye?)">
+        </div>
+        <button class="pa-add-btn" onclick="addPAEntry()">+ Personal Entry Add Karein</button>
+      </div>
+
+      <!-- Personal entries table -->
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Diya (+)</th>
+            <th>Liya (-)</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="paBody"></tbody>
+      </table>
+      <div class="empty-state" id="paEmpty" style="display:none;">Abhi koi personal entry nahi. Upar se add karein.</div>
+    </div>
+  </div>
+</div>
+
 <script>
 // ===== State =====
 let entries = JSON.parse(localStorage.getItem('udhaarEntries3D') || '[]');
+let paEntries = JSON.parse(localStorage.getItem('personalAccountEntries') || '[]');
 let currentFilter = null; 
 
 // ===== Helpers =====
@@ -479,8 +629,9 @@ const formatDate = (iso) => {
 };
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const save = () => localStorage.setItem('udhaarEntries3D', JSON.stringify(entries));
+const savePA = () => localStorage.setItem('personalAccountEntries', JSON.stringify(paEntries));
 
-// Person-wise calculation (with entry count for clean subtitle like Pic 1)
+// Person-wise calculation
 function getPersonMap() {
   const map = {};
   entries.forEach(e => {
@@ -495,6 +646,16 @@ function getPersonMap() {
 function getOverallTotal() {
   const map = getPersonMap();
   return Object.values(map).reduce((s, p) => s + p.net, 0);
+}
+
+// Personal Account balance
+function getPABalance() {
+  let diya = 0, liya = 0;
+  paEntries.forEach(e => {
+    if (e.diya) diya += Number(e.diya);
+    if (e.liya) liya += Number(e.liya);
+  });
+  return { diya, liya, net: diya - liya };
 }
 
 // ===== Render Home Page =====
@@ -515,6 +676,12 @@ function renderHome() {
     lbl.textContent = 'TOTAL BAAKI';
   }
 
+  // Personal account balance in header button
+  const pa = getPABalance();
+  const paEl = document.getElementById('paBalance');
+  paEl.textContent = (pa.net < 0 ? '-' : '') + fmt(pa.net);
+  paEl.className = 'header-pa-bal ' + (pa.net > 0 ? 'pos' : (pa.net < 0 ? 'neg' : 'zero'));
+
   const list = document.getElementById('personList');
   const search = document.getElementById('searchInput').value.trim().toLowerCase();
   const map = getPersonMap();
@@ -529,7 +696,6 @@ function renderHome() {
     return;
   }
 
-  // Render clean Pic 1 style cards
   list.innerHTML = persons.map(p => {
     const cls = p.net > 0 ? 'text-green' : (p.net < 0 ? 'text-red' : 'text-dark');
     const sign = p.net < 0 ? '-' : '';
@@ -694,15 +860,105 @@ function deleteEntry(id) {
   }
 }
 
-// ===== Backup & Restore =====
+// ===== Personal Account Modal =====
+function openPersonalAccount() {
+  renderPA();
+  document.getElementById('paModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePAModal(event) {
+  if (event && event.target && event.target.id !== 'paModal') return;
+  document.getElementById('paModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function renderPA() {
+  const pa = getPABalance();
+
+  // Update summary
+  document.getElementById('paSumDiya').textContent = fmt(pa.diya);
+  document.getElementById('paSumLiya').textContent = fmt(pa.liya);
+  const balEl = document.getElementById('paSumBal');
+  balEl.textContent = (pa.net < 0 ? '-' : '') + fmt(pa.net);
+  balEl.className = 'pa-sum-val ' + (pa.net > 0 ? 'g' : (pa.net < 0 ? 'r' : 'w'));
+
+  // Update header button balance
+  const paEl = document.getElementById('paBalance');
+  paEl.textContent = (pa.net < 0 ? '-' : '') + fmt(pa.net);
+  paEl.className = 'header-pa-bal ' + (pa.net > 0 ? 'pos' : (pa.net < 0 ? 'neg' : 'zero'));
+
+  // Render entries table
+  const tbody = document.getElementById('paBody');
+  const empty = document.getElementById('paEmpty');
+  const sorted = paEntries.slice().sort((a,b) => (b.date || '').localeCompare(a.date || '') || b.id - a.id);
+
+  if (sorted.length === 0) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  tbody.innerHTML = sorted.map(e => `<tr>
+    <td class="table-date">${formatDate(e.date)}</td>
+    <td style="font-size:13px; color:#475569;">${escapeHtml(e.desc || '-')}</td>
+    <td class="amt-diya">${e.diya ? '+' + fmt(e.diya) : '-'}</td>
+    <td class="amt-liya">${e.liya ? '-' + fmt(e.liya) : '-'}</td>
+    <td>
+      <div class="action-btns">
+        <button class="icon-btn del" onclick="deletePAEntry(${e.id})" title="Delete">✕</button>
+      </div>
+    </td>
+  </tr>`).join('');
+}
+
+function addPAEntry() {
+  const diya = parseFloat(document.getElementById('paDiya').value) || 0;
+  const liya = parseFloat(document.getElementById('paLiya').value) || 0;
+  const desc = document.getElementById('paDesc').value.trim();
+
+  if (diya <= 0 && liya <= 0) { alert('Diya ya Liya amount daalein!'); return; }
+
+  paEntries.push({
+    id: Date.now() + Math.floor(Math.random()*1000),
+    diya,
+    liya,
+    desc,
+    date: todayStr()
+  });
+  savePA();
+
+  document.getElementById('paDiya').value = '';
+  document.getElementById('paLiya').value = '';
+  document.getElementById('paDesc').value = '';
+
+  renderPA();
+  renderHome();
+}
+
+function deletePAEntry(id) {
+  if(confirm('Kya aap is personal entry ko delete karna chahte hain?')) {
+    paEntries = paEntries.filter(e => e.id !== id);
+    savePA();
+    renderPA();
+    renderHome();
+  }
+}
+
+// ===== Backup & Restore (includes both ledgers) =====
 function backupData() {
-  if(entries.length === 0) { alert('Backup ke liye koi data nahi hai.'); return; }
-  const dataStr = JSON.stringify(entries, null, 2);
+  if(entries.length === 0 && paEntries.length === 0) {
+    alert('Backup ke liye koi data nahi hai.');
+    return;
+  }
+  const dataObj = { udhaarEntries: entries, personalAccount: paEntries };
+  const dataStr = JSON.stringify(dataObj, null, 2);
   const blob = new Blob([dataStr], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `udhaar_backup_${todayStr()}.json`;
+  a.download = `ledger_backup_${todayStr()}.json`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
@@ -718,10 +974,23 @@ function restoreData(event) {
     try {
       const importedData = JSON.parse(e.target.result);
       if (Array.isArray(importedData)) {
-        if(confirm('Kya aap wakai purana data mita kar naya restore karna chahte hain?')) {
+        if (confirm('Kya aap wakai purana data mita kar naya restore karna chahte hain?')) {
           entries = importedData;
+          paEntries = [];
           save();
+          savePA();
           renderHome();
+          renderPA();
+          alert('Data successfully restore ho gaya!');
+        }
+      } else if (importedData.udhaarEntries || importedData.personalAccount) {
+        if (confirm('Kya aap wakai purana data mita kar naya restore karna chahte hain?')) {
+          entries = importedData.udhaarEntries || [];
+          paEntries = importedData.personalAccount || [];
+          save();
+          savePA();
+          renderHome();
+          renderPA();
           alert('Data successfully restore ho gaya!');
         }
       } else {
