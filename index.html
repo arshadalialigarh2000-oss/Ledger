@@ -36,7 +36,6 @@
   .app-header-title { font-size: 22px; font-weight: 800; letter-spacing: -0.4px; }
   .app-header-sub { font-size: 12px; color: #94a3b8; margin-top: 4px; font-weight: 500; }
 
-  /* Personal Account header button (right side, next to title) */
   .header-pa-btn {
     background: rgba(56, 189, 248, 0.14);
     border: 1px solid rgba(56, 189, 248, 0.32);
@@ -71,7 +70,6 @@
     transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
 
-  /* Total Card (height reduced) */
   .total-card {
     padding: 16px 20px;
     text-align: center;
@@ -101,7 +99,6 @@
     font-weight: 500;
   }
 
-  /* ===== Search Box ===== */
   .search-box { margin-bottom: 16px; position: relative; }
   .search-box input {
     width: 100%;
@@ -124,7 +121,6 @@
     font-size: 15px; color: #94a3b8;
   }
 
-  /* ===== Person List ===== */
   .person-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
   
   .person-item {
@@ -175,7 +171,6 @@
   }
   .person-item .amt { font-weight: 800; font-size: 17px; color: #0f172a; letter-spacing: -0.3px; }
 
-  /* ===== Form ===== */
   .form-card {
     padding: 20px;
     margin-bottom: 18px;
@@ -268,7 +263,6 @@
   .btn-small:active { background: #f1f5f9; color: #0f172a; }
   .btn-small input[type="file"] { display: none; }
 
-  /* Colors */
   .text-green { color: #16a34a !important; }
   .text-red { color: #dc2626 !important; }
   .text-dark { color: #0f172a !important; }
@@ -312,70 +306,6 @@
   }
   .close-btn:active { background: #e2e8f0; color: #0f172a; }
 
-  /* Personal Account: inline add form inside modal */
-  .pa-modal-body { flex: 1; overflow-y: auto; }
-  .pa-inline-form {
-    padding: 16px 20px;
-    border-bottom: 1px solid #e2e8f0;
-    background: #f8fafc;
-  }
-  .pa-inline-form h4 {
-    font-size: 13px; font-weight: 700; color: #0f172a;
-    margin-bottom: 10px;
-  }
-  .pa-form-row { display: flex; gap: 10px; margin-bottom: 10px; }
-  .pa-form-row .input-group { flex: 1; }
-  .pa-form-row .input-group input {
-    background: #ffffff;
-    border: 1.5px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 11px 12px;
-    font-size: 14px;
-    font-weight: 700;
-    width: 100%;
-    outline: none;
-  }
-  .pa-form-row .input-group input:focus { border-color: #0f172a; }
-  .pa-form-row .input-group label {
-    position: static;
-    display: block;
-    font-size: 10px;
-    font-weight: 700;
-    color: #64748b;
-    margin-bottom: 4px;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-    padding: 0;
-    background: transparent;
-  }
-  .pa-form-full { margin-bottom: 10px; }
-  .pa-form-full input {
-    width: 100%;
-    padding: 11px 12px;
-    border-radius: 10px;
-    background: #ffffff;
-    border: 1.5px solid #e2e8f0;
-    color: #0f172a;
-    font-size: 14px;
-    font-weight: 500;
-    outline: none;
-  }
-  .pa-form-full input:focus { border-color: #0f172a; }
-  .pa-add-btn {
-    width: 100%;
-    padding: 12px;
-    border: none;
-    border-radius: 10px;
-    background: #0f172a;
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    margin-top: 4px;
-  }
-  .pa-add-btn:active { opacity: 0.9; }
-
-  /* Table Design */
   .table-wrap {
     padding: 0; overflow-y: auto; flex: 1;
     background: #ffffff;
@@ -417,24 +347,183 @@
 
   .empty-state { padding: 36px 20px; text-align: center; color: #94a3b8; font-size: 14px; font-weight: 500; }
 
-  /* PA summary strip inside modal */
-  .pa-summary {
-    display: flex; gap: 10px;
-    padding: 14px 20px;
-    background: #0f172a;
-    color: #ffffff;
+  /* ===== Personal Account (Balance Manager style) ===== */
+  .pa-modal-content {
+    background: #121826;
+    width: 100%; max-width: 700px;
+    max-height: 92vh;
+    border-radius: 0;
+    display: flex; flex-direction: column;
+    overflow: hidden;
   }
-  .pa-sum-item { flex: 1; text-align: center; }
-  .pa-sum-label { font-size: 10px; color: #94a3b8; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
-  .pa-sum-val { font-size: 15px; font-weight: 800; margin-top: 3px; }
-  .pa-sum-val.g { color: #4ade80; }
-  .pa-sum-val.r { color: #f87171; }
-  .pa-sum-val.w { color: #e2e8f0; }
+  .pa-topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 18px;
+    background: #0f172a;
+    border-bottom: 1px solid #334155;
+    flex-shrink: 0;
+  }
+  .pa-topbar-title { color: #fff; font-size: 18px; font-weight: 800; }
+  .pa-topbar-sub { color: #94a3b8; font-size: 12px; margin-top: 2px; font-weight: 500; }
+  .pa-close {
+    background: #1e293b; border: 1px solid #334155; color: #cbd5e1;
+    width: 36px; height: 36px; border-radius: 50%;
+    font-size: 16px; cursor: pointer;
+    display: flex; justify-content: center; align-items: center;
+  }
+  .pa-close:active { background: #334155; }
+
+  .pa-scroll { flex: 1; overflow-y: auto; padding: 15px; }
+
+  /* Balance Manager header boxes */
+  .bm-header { display: flex; gap: 10px; margin-bottom: 15px; }
+  .bm-header-box {
+    flex: 1;
+    background: linear-gradient(135deg, #1e3a8a, #0f172a);
+    border: 2px solid #3b82f6;
+    border-radius: 12px;
+    padding: 15px 10px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.35);
+  }
+  .bm-header-box .bm-title {
+    font-size: 13px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.5px; margin-bottom: 5px; color: #93c5fd;
+  }
+  .bm-header-box .bm-amount { font-size: 26px; font-weight: 800; color: #fff; }
+
+  /* Bars */
+  .bm-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px; border-radius: 10px; margin-bottom: 10px;
+    cursor: pointer; transition: transform 0.2s;
+    border-left: 5px solid #334155;
+    background: #1e293b;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  }
+  .bm-bar:active { transform: scale(0.98); }
+  .bm-bar .bm-name {
+    font-weight: 600; font-size: 16px; color: #fff;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .bm-bar .bm-amt { font-weight: 700; font-size: 18px; color: #60a5fa; }
+  .bm-bar-dues { border-left-color: #ef4444; }
+  .bm-bar-dues .bm-amt { color: #ef4444; }
+  .bm-bar-cash { border-left-color: #10b981; }
+  .bm-bar-cash .bm-amt { color: #10b981; }
+  .bm-bar-online { border-left-color: #3b82f6; }
+  .bm-bar-online .bm-amt { color: #3b82f6; }
+  .bm-bar-extra { border-left-color: #a855f7; }
+  .bm-bar-extra .bm-amt { color: #a855f7; }
+  .bm-bar-stock { border-left-color: #f97316; }
+  .bm-bar-stock .bm-amt { color: #f97316; }
+  .bm-edit-icon {
+    background: rgba(255,255,255,0.1); padding: 4px 8px;
+    border-radius: 6px; font-size: 12px; color: #ccc;
+  }
+
+  .bm-add-bar-btn {
+    width: 100%; padding: 12px;
+    border: 2px dashed #475569; background: transparent;
+    border-radius: 10px; color: #94a3b8;
+    font-size: 15px; font-weight: 600;
+    cursor: pointer; margin-bottom: 20px;
+  }
+  .bm-add-bar-btn:hover { background: #1e293b; color: #fff; }
+
+  /* Cards inside BM */
+  .bm-card {
+    background: #1e293b; border-radius: 12px; padding: 15px;
+    margin-bottom: 15px; border: 1px solid #334155;
+  }
+  .bm-card h3 {
+    font-size: 16px; margin-bottom: 12px; color: #e2e8f0;
+    font-weight: 600; border-bottom: 1px solid #334155; padding-bottom: 8px;
+  }
+  .bm-form-row { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .bm-form-row select, .bm-form-row input {
+    flex: 1; min-width: 100px; padding: 10px;
+    background: #0f172a; border: 1px solid #475569; border-radius: 8px;
+    font-size: 14px; color: #fff; outline: none;
+  }
+  .bm-form-row select:focus, .bm-form-row input:focus { border-color: #3b82f6; }
+  .bm-btn-group { display: flex; gap: 8px; width: 100%; }
+  .bm-btn-group button {
+    flex: 1; padding: 10px; border: none; border-radius: 8px;
+    color: #fff; font-weight: 600; cursor: pointer; font-size: 14px;
+    transition: opacity 0.2s;
+  }
+  .bm-btn-group button:active { opacity: 0.7; }
+  .bm-btn-add { background: #10b981; }
+  .bm-btn-minus { background: #ef4444; }
+
+  /* BM history table */
+  .bm-table-container { overflow-x: auto; }
+  .bm-table { width: 100%; border-collapse: collapse; margin-top: 5px; font-size: 13px; }
+  .bm-table th {
+    background: #0f172a; color: #94a3b8; padding: 10px;
+    text-align: left; border-bottom: 2px solid #334155;
+  }
+  .bm-table td { padding: 10px; border-bottom: 1px solid #334155; color: #e2e8f0; }
+  .bm-text-pos { color: #10b981; font-weight: 700; }
+  .bm-text-neg { color: #ef4444; font-weight: 700; }
+  .bm-del-btn {
+    background: #ef4444; color: white; border: none;
+    padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 12px;
+  }
+
+  /* BM modals */
+  .bm-modal-bg {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.8); z-index: 1100;
+    align-items: center; justify-content: center;
+    padding: 15px; backdrop-filter: blur(3px);
+  }
+  .bm-modal-bg.show { display: flex; }
+  .bm-modal {
+    background: #1e293b; border-radius: 12px; padding: 20px;
+    width: 100%; max-width: 450px;
+    border: 1px solid #475569; max-height: 90vh;
+    display: flex; flex-direction: column;
+  }
+  .bm-modal h4 { margin-bottom: 15px; color: #facc15; font-size: 18px; }
+  .bm-modal input {
+    width: 100%; padding: 12px; background: #0f172a;
+    border: 1px solid #475569; border-radius: 8px;
+    margin-bottom: 15px; font-size: 15px; color: #fff;
+  }
+  .bm-modal .bm-btns { display: flex; gap: 10px; }
+  .bm-modal .bm-btns button {
+    flex: 1; padding: 12px; border: none; border-radius: 8px;
+    font-weight: 600; cursor: pointer;
+  }
+  .bm-modal .bm-save { background: #3b82f6; color: #fff; }
+  .bm-modal .bm-cancel { background: #475569; color: #fff; }
+
+  .bm-detail-scroll {
+    overflow-y: auto; flex: 1; margin-bottom: 15px; padding-right: 5px;
+  }
+  .bm-detail-scroll::-webkit-scrollbar { width: 6px; }
+  .bm-detail-scroll::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+
+  .bm-summary {
+    margin-bottom: 15px; background: #0f172a; padding: 10px;
+    border-radius: 8px; font-size: 14px; color: #e2e8f0;
+  }
+
+  .bm-backup-btns { display: flex; gap: 10px; margin-top: 10px; }
+  .bm-backup-btns button {
+    flex: 1; padding: 10px; border-radius: 8px;
+    border: 1px solid #475569; background: #0f172a;
+    color: #94a3b8; cursor: pointer; font-size: 14px;
+  }
+  .bm-backup-btns button:hover { color: #fff; background: #334155; }
+  .bm-backup-btns input[type="file"] { display: none; }
 </style>
 </head>
 <body>
 
-<!-- Top Header: Personal Account button placed right next to title -->
+<!-- Top Header -->
 <div class="app-header">
   <div>
     <div class="app-header-title">Personal Ledger</div>
@@ -448,7 +537,7 @@
 
 <div class="container">
 
-  <!-- Total Amount Card (smaller height) -->
+  <!-- Total Amount Card -->
   <div class="clean-card total-card" id="totalCard" onclick="openHistory('TOTAL')">
     <div class="total-label" id="totalLabel">TOTAL BAAKI</div>
     <div class="amount" id="totalAmount">₹0</div>
@@ -504,9 +593,7 @@
 
   <!-- Backup & Restore -->
   <div class="data-actions">
-    <button class="btn-small" onclick="backupData()">
-      ↓ Backup File
-    </button>
+    <button class="btn-small" onclick="backupData()">↓ Backup File</button>
     <label class="btn-small" style="margin:0;">
       ↑ Restore Data
       <input type="file" id="restoreFile" accept=".json" onchange="restoreData(event)">
@@ -544,78 +631,120 @@
   </div>
 </div>
 
-<!-- ===== Personal Account Modal (new page) ===== -->
+<!-- ===== Personal Account Modal (Balance Manager style, B from P removed) ===== -->
 <div class="modal-overlay" id="paModal" onclick="closePAModal(event)">
-  <div class="modal-content" onclick="event.stopPropagation()">
-    <div class="modal-header">
+  <div class="pa-modal-content" onclick="event.stopPropagation()">
+    <div class="pa-topbar">
       <div>
-        <div class="modal-title">👤 Personal Account</div>
-        <div class="modal-sub">Apni personal entries manage karein</div>
+        <div class="pa-topbar-title">👤 Personal Account</div>
+        <div class="pa-topbar-sub">Apni personal entries manage karein</div>
       </div>
-      <button class="close-btn" onclick="closePAModal()">✕</button>
+      <button class="pa-close" onclick="closePAModal()">✕</button>
     </div>
 
-    <!-- Summary strip -->
-    <div class="pa-summary">
-      <div class="pa-sum-item">
-        <div class="pa-sum-label">Diya (+)</div>
-        <div class="pa-sum-val g" id="paSumDiya">₹0</div>
-      </div>
-      <div class="pa-sum-item">
-        <div class="pa-sum-label">Liya (-)</div>
-        <div class="pa-sum-val r" id="paSumLiya">₹0</div>
-      </div>
-      <div class="pa-sum-item">
-        <div class="pa-sum-label">Balance</div>
-        <div class="pa-sum-val w" id="paSumBal">₹0</div>
-      </div>
-    </div>
-
-    <div class="pa-modal-body">
-      <!-- Inline add form for personal entries -->
-      <div class="pa-inline-form">
-        <h4>+ Nayi Personal Entry</h4>
-        <div class="pa-form-row">
-          <div class="input-group">
-            <label style="color:#16a34a;">Diya (+)</label>
-            <input type="number" id="paDiya" placeholder="0" min="0">
-          </div>
-          <div class="input-group">
-            <label style="color:#dc2626;">Liya (-)</label>
-            <input type="number" id="paLiya" placeholder="0" min="0">
-          </div>
+    <div class="pa-scroll">
+      <!-- Header: only Total Balance (B from P removed) -->
+      <div class="bm-header">
+        <div class="bm-header-box">
+          <div class="bm-title">Total Balance</div>
+          <div class="bm-amount" id="paTotalBalance">₹0</div>
         </div>
-        <div class="pa-form-full">
-          <input type="text" id="paDesc" placeholder="Description (kis liye?)">
-        </div>
-        <button class="pa-add-btn" onclick="addPAEntry()">+ Personal Entry Add Karein</button>
       </div>
 
-      <!-- Personal entries table -->
-      <table>
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Description</th>
-            <th>Diya (+)</th>
-            <th>Liya (-)</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody id="paBody"></tbody>
-      </table>
-      <div class="empty-state" id="paEmpty" style="display:none;">Abhi koi personal entry nahi. Upar se add karein.</div>
+      <!-- Bars Area -->
+      <div id="paBarsContainer"></div>
+      <button class="bm-add-bar-btn" onclick="paAddNewBar()">+ Add New Bar</button>
+
+      <!-- Entry Form -->
+      <div class="bm-card">
+        <h3>Add Entry</h3>
+        <div class="bm-form-row">
+          <select id="paParticularSelect"></select>
+        </div>
+        <div class="bm-form-row">
+          <input type="text" id="paDescInput" placeholder="Description (e.g. Diaper)">
+          <input type="number" id="paAmountInput" placeholder="Amount">
+        </div>
+        <div class="bm-btn-group">
+          <button class="bm-btn-add" onclick="paAddEntry('add')">+ Add</button>
+          <button class="bm-btn-minus" onclick="paAddEntry('minus')">- Minus</button>
+        </div>
+      </div>
+
+      <!-- History Area -->
+      <div class="bm-card">
+        <h3>Recent History</h3>
+        <div class="bm-table-container">
+          <table class="bm-table">
+            <thead>
+              <tr>
+                <th>Particulars</th>
+                <th>Desc</th>
+                <th>Type</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="paHistoryBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Backup Area -->
+      <div class="bm-card">
+        <h3>Data Backup</h3>
+        <div class="bm-backup-btns">
+          <button onclick="paDownloadBackup()">⬇ Download Backup</button>
+          <button onclick="document.getElementById('paRestoreFile').click()">⬆ Restore Backup</button>
+          <input type="file" id="paRestoreFile" accept=".json" onchange="paRestoreBackup(event)">
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
-<script>
-// ===== State =====
-let entries = JSON.parse(localStorage.getItem('udhaarEntries3D') || '[]');
-let paEntries = JSON.parse(localStorage.getItem('personalAccountEntries') || '[]');
-let currentFilter = null; 
+<!-- ===== PA Detail Modal ===== -->
+<div class="bm-modal-bg" id="paDetailModal">
+  <div class="bm-modal">
+    <h4 id="paDetailTitle">Details</h4>
+    <div class="bm-detail-scroll">
+      <div class="bm-summary" id="paDetailSummary"></div>
+      <table class="bm-table" style="width: 100%;">
+        <thead>
+          <tr>
+            <th>Desc</th>
+            <th>Amount</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="paDetailBody"></tbody>
+      </table>
+    </div>
+    <div class="bm-btns">
+      <button class="bm-cancel" onclick="paCloseModal('paDetailModal')">Close</button>
+    </div>
+  </div>
+</div>
 
-// ===== Helpers =====
+<!-- ===== PA Edit/Delete Bar Modal ===== -->
+<div class="bm-modal-bg" id="paEditModal">
+  <div class="bm-modal">
+    <h4>Edit Bar Name</h4>
+    <input type="text" id="paEditNameInput" placeholder="New Name">
+    <div class="bm-btns">
+      <button class="bm-save" onclick="paSaveBarName()">Save</button>
+      <button class="bm-cancel" onclick="paCloseModal('paEditModal')">Cancel</button>
+    </div>
+    <button id="paDeleteBarBtn" onclick="paDeleteBar()" style="margin-top: 15px; padding: 12px; border: none; border-radius: 8px; background: #ef4444; color: white; font-weight: bold; cursor: pointer; width: 100%;">Delete This Bar</button>
+  </div>
+</div>
+
+<script>
+// =====================================================
+// ============= PERSONAL LEDGER (main page) ===========
+// =====================================================
+let entries = JSON.parse(localStorage.getItem('udhaarEntries3D') || '[]');
+let currentFilter = null;
+
 const fmt = n => '₹' + Math.abs(n).toLocaleString('en-IN');
 const todayStr = () => {
   const d = new Date();
@@ -629,9 +758,7 @@ const formatDate = (iso) => {
 };
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const save = () => localStorage.setItem('udhaarEntries3D', JSON.stringify(entries));
-const savePA = () => localStorage.setItem('personalAccountEntries', JSON.stringify(paEntries));
 
-// Person-wise calculation
 function getPersonMap() {
   const map = {};
   entries.forEach(e => {
@@ -648,17 +775,6 @@ function getOverallTotal() {
   return Object.values(map).reduce((s, p) => s + p.net, 0);
 }
 
-// Personal Account balance
-function getPABalance() {
-  let diya = 0, liya = 0;
-  paEntries.forEach(e => {
-    if (e.diya) diya += Number(e.diya);
-    if (e.liya) liya += Number(e.liya);
-  });
-  return { diya, liya, net: diya - liya };
-}
-
-// ===== Render Home Page =====
 function renderHome() {
   const total = getOverallTotal();
   const el = document.getElementById('totalAmount');
@@ -676,20 +792,15 @@ function renderHome() {
     lbl.textContent = 'TOTAL BAAKI';
   }
 
-  // Personal account balance in header button
-  const pa = getPABalance();
-  const paEl = document.getElementById('paBalance');
-  paEl.textContent = (pa.net < 0 ? '-' : '') + fmt(pa.net);
-  paEl.className = 'header-pa-bal ' + (pa.net > 0 ? 'pos' : (pa.net < 0 ? 'neg' : 'zero'));
+  // PA header balance
+  updatePAHeaderBalance();
 
   const list = document.getElementById('personList');
   const search = document.getElementById('searchInput').value.trim().toLowerCase();
   const map = getPersonMap();
   let persons = Object.values(map);
   
-  if (search) {
-    persons = persons.filter(p => p.name.toLowerCase().includes(search));
-  }
+  if (search) persons = persons.filter(p => p.name.toLowerCase().includes(search));
 
   if (persons.length === 0) {
     list.innerHTML = '<div class="empty-state">' + (search ? 'Koi match nahi mila' : 'Abhi koi entry nahi. Neeche se add karein.') + '</div>';
@@ -718,7 +829,6 @@ function renderHome() {
   }).join('');
 }
 
-// ===== Add / Edit Entry =====
 document.getElementById('addBtn').addEventListener('click', () => {
   const diya = parseFloat(document.getElementById('amountDiya').value) || 0;
   const liya = parseFloat(document.getElementById('amountLiya').value) || 0;
@@ -732,17 +842,12 @@ document.getElementById('addBtn').addEventListener('click', () => {
 
   if (editId) {
     const index = entries.findIndex(e => e.id == editId);
-    if (index !== -1) {
-      entries[index] = { ...entries[index], diya, liya, name, desc, date };
-    }
+    if (index !== -1) entries[index] = { ...entries[index], diya, liya, name, desc, date };
     document.getElementById('editId').value = '';
     document.getElementById('addBtn').textContent = '+ Entry Add Karein';
     document.getElementById('formTitle').textContent = '+ Nayi Entry Daalein';
   } else {
-    entries.push({
-      id: Date.now() + Math.floor(Math.random()*1000),
-      diya, liya, name, desc, date
-    });
+    entries.push({ id: Date.now() + Math.floor(Math.random()*1000), diya, liya, name, desc, date });
   }
   
   save();
@@ -753,12 +858,9 @@ document.getElementById('addBtn').addEventListener('click', () => {
   document.getElementById('dateInput').value = todayStr();
 
   renderHome();
-  if (document.getElementById('historyModal').classList.contains('open')) {
-    renderHistory(currentFilter);
-  }
+  if (document.getElementById('historyModal').classList.contains('open')) renderHistory(currentFilter);
 });
 
-// ===== History Modal Logic =====
 function openHistory(filter) {
   currentFilter = filter;
   const modal = document.getElementById('historyModal');
@@ -793,9 +895,7 @@ function renderHistory(filter) {
   const empty = document.getElementById('emptyHistory');
   
   let filtered = entries.slice();
-  if (filter !== 'TOTAL') {
-    filtered = filtered.filter(e => e.name === filter);
-  }
+  if (filter !== 'TOTAL') filtered = filtered.filter(e => e.name === filter);
   
   filtered.sort((a,b) => (b.date || '').localeCompare(a.date || '') || b.id - a.id);
 
@@ -831,7 +931,6 @@ function renderHistory(filter) {
   }).join('');
 }
 
-// ===== Edit Function =====
 function editEntry(id) {
   const entry = entries.find(e => e.id === id);
   if (!entry) return;
@@ -850,7 +949,6 @@ function editEntry(id) {
   document.querySelector('.form-card').scrollIntoView({ behavior: 'smooth' });
 }
 
-// ===== Delete Function =====
 function deleteEntry(id) {
   if(confirm('Kya aap is entry ko delete karna chahte hain?')) {
     entries = entries.filter(e => e.id !== id);
@@ -860,99 +958,12 @@ function deleteEntry(id) {
   }
 }
 
-// ===== Personal Account Modal =====
-function openPersonalAccount() {
-  renderPA();
-  document.getElementById('paModal').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-
-function closePAModal(event) {
-  if (event && event.target && event.target.id !== 'paModal') return;
-  document.getElementById('paModal').classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-function renderPA() {
-  const pa = getPABalance();
-
-  // Update summary
-  document.getElementById('paSumDiya').textContent = fmt(pa.diya);
-  document.getElementById('paSumLiya').textContent = fmt(pa.liya);
-  const balEl = document.getElementById('paSumBal');
-  balEl.textContent = (pa.net < 0 ? '-' : '') + fmt(pa.net);
-  balEl.className = 'pa-sum-val ' + (pa.net > 0 ? 'g' : (pa.net < 0 ? 'r' : 'w'));
-
-  // Update header button balance
-  const paEl = document.getElementById('paBalance');
-  paEl.textContent = (pa.net < 0 ? '-' : '') + fmt(pa.net);
-  paEl.className = 'header-pa-bal ' + (pa.net > 0 ? 'pos' : (pa.net < 0 ? 'neg' : 'zero'));
-
-  // Render entries table
-  const tbody = document.getElementById('paBody');
-  const empty = document.getElementById('paEmpty');
-  const sorted = paEntries.slice().sort((a,b) => (b.date || '').localeCompare(a.date || '') || b.id - a.id);
-
-  if (sorted.length === 0) {
-    tbody.innerHTML = '';
-    empty.style.display = 'block';
-    return;
-  }
-  empty.style.display = 'none';
-
-  tbody.innerHTML = sorted.map(e => `<tr>
-    <td class="table-date">${formatDate(e.date)}</td>
-    <td style="font-size:13px; color:#475569;">${escapeHtml(e.desc || '-')}</td>
-    <td class="amt-diya">${e.diya ? '+' + fmt(e.diya) : '-'}</td>
-    <td class="amt-liya">${e.liya ? '-' + fmt(e.liya) : '-'}</td>
-    <td>
-      <div class="action-btns">
-        <button class="icon-btn del" onclick="deletePAEntry(${e.id})" title="Delete">✕</button>
-      </div>
-    </td>
-  </tr>`).join('');
-}
-
-function addPAEntry() {
-  const diya = parseFloat(document.getElementById('paDiya').value) || 0;
-  const liya = parseFloat(document.getElementById('paLiya').value) || 0;
-  const desc = document.getElementById('paDesc').value.trim();
-
-  if (diya <= 0 && liya <= 0) { alert('Diya ya Liya amount daalein!'); return; }
-
-  paEntries.push({
-    id: Date.now() + Math.floor(Math.random()*1000),
-    diya,
-    liya,
-    desc,
-    date: todayStr()
-  });
-  savePA();
-
-  document.getElementById('paDiya').value = '';
-  document.getElementById('paLiya').value = '';
-  document.getElementById('paDesc').value = '';
-
-  renderPA();
-  renderHome();
-}
-
-function deletePAEntry(id) {
-  if(confirm('Kya aap is personal entry ko delete karna chahte hain?')) {
-    paEntries = paEntries.filter(e => e.id !== id);
-    savePA();
-    renderPA();
-    renderHome();
-  }
-}
-
-// ===== Backup & Restore (includes both ledgers) =====
 function backupData() {
-  if(entries.length === 0 && paEntries.length === 0) {
+  if (entries.length === 0 && PA_STATE.entries.length === 0 && PA_STATE.bars.length === 0) {
     alert('Backup ke liye koi data nahi hai.');
     return;
   }
-  const dataObj = { udhaarEntries: entries, personalAccount: paEntries };
+  const dataObj = { udhaarEntries: entries, personalAccount: PA_STATE };
   const dataStr = JSON.stringify(dataObj, null, 2);
   const blob = new Blob([dataStr], { type: "application/json" });
   const url = URL.createObjectURL(blob);
@@ -976,21 +987,20 @@ function restoreData(event) {
       if (Array.isArray(importedData)) {
         if (confirm('Kya aap wakai purana data mita kar naya restore karna chahte hain?')) {
           entries = importedData;
-          paEntries = [];
           save();
-          savePA();
           renderHome();
-          renderPA();
           alert('Data successfully restore ho gaya!');
         }
       } else if (importedData.udhaarEntries || importedData.personalAccount) {
         if (confirm('Kya aap wakai purana data mita kar naya restore karna chahte hain?')) {
           entries = importedData.udhaarEntries || [];
-          paEntries = importedData.personalAccount || [];
           save();
-          savePA();
+          if (importedData.personalAccount) {
+            PA_STATE = importedData.personalAccount;
+            paSave();
+          }
           renderHome();
-          renderPA();
+          paRender();
           alert('Data successfully restore ho gaya!');
         }
       } else {
@@ -1004,12 +1014,319 @@ function restoreData(event) {
   reader.readAsText(file);
 }
 
-// Search logic
 document.getElementById('searchInput').addEventListener('input', renderHome);
-
-// Init
 document.getElementById('dateInput').value = todayStr();
+
+
+// =====================================================
+// ========== PERSONAL ACCOUNT (Balance Manager) =======
+// =====================================================
+let PA_STATE = { bars: [], entries: [] };
+let paEditingBarId = null;
+
+function paInitState() {
+  PA_STATE.bars = [
+    { id: 'dues', name: 'Dues', type: 'dues', balance: 0, fixed: true, color: 'bm-bar-dues' },
+    { id: 'cash', name: 'Cash', type: 'cash', balance: 0, fixed: true, color: 'bm-bar-cash' },
+    { id: 'online', name: 'Online', type: 'online', balance: 0, fixed: true, color: 'bm-bar-online' },
+    { id: 'stock', name: 'Stock', type: 'stock', balance: 0, fixed: true, color: 'bm-bar-stock' },
+    { id: 'sunwin', name: 'Sunwin', type: 'extra', balance: 0, fixed: false, color: 'bm-bar-extra' },
+    { id: 'diaper', name: 'Diaper', type: 'extra', balance: 0, fixed: false, color: 'bm-bar-extra' }
+  ];
+  PA_STATE.entries = [];
+}
+
+function paSave() { localStorage.setItem('premiumBalanceApp', JSON.stringify(PA_STATE)); }
+function paLoad() {
+  const raw = localStorage.getItem('premiumBalanceApp');
+  if (raw) {
+    try { PA_STATE = JSON.parse(raw); } catch(e){ paInitState(); }
+    if (!PA_STATE.bars) PA_STATE.bars = [];
+    if (!PA_STATE.entries) PA_STATE.entries = [];
+    // Remove any old B from P bar if present
+    PA_STATE.bars = PA_STATE.bars.filter(b => b.type !== 'bfp');
+  } else {
+    paInitState();
+  }
+}
+
+const paFmt = n => '₹' + Number(n).toLocaleString('en-IN');
+const paGetBar = id => PA_STATE.bars.find(b => b.id === id);
+const paUid = () => 'bar_' + Date.now() + '_' + Math.floor(Math.random()*1000);
+
+function paGetTotalBalance() {
+  let total = 0;
+  PA_STATE.bars.forEach(b => {
+    if (b.type !== 'dues' && b.type !== 'stock') total += Number(b.balance) || 0;
+  });
+  return total;
+}
+
+function updatePAHeaderBalance() {
+  const el = document.getElementById('paBalance');
+  const total = paGetTotalBalance();
+  el.textContent = (total < 0 ? '-' : '') + fmt(total);
+  el.className = 'header-pa-bal ' + (total > 0 ? 'pos' : (total < 0 ? 'neg' : 'zero'));
+}
+
+function paRender() {
+  // Total Balance
+  document.getElementById('paTotalBalance').textContent = paFmt(paGetTotalBalance());
+
+  // Bars
+  const container = document.getElementById('paBarsContainer');
+  container.innerHTML = '';
+  PA_STATE.bars.forEach(bar => {
+    const div = document.createElement('div');
+    div.className = 'bm-bar ' + (bar.color || 'bm-bar-extra');
+    div.innerHTML = `
+      <div class="bm-name">${escapeHtml(bar.name)} <span class="bm-edit-icon">✏️ Edit</span></div>
+      <div class="bm-amt">${paFmt(bar.balance)}</div>
+    `;
+    div.addEventListener('click', (e) => {
+      if (e.target.classList.contains('bm-edit-icon')) paOpenEdit(bar.id);
+      else paOpenDetail(bar.id);
+    });
+    container.appendChild(div);
+  });
+
+  // Dropdown
+  const sel = document.getElementById('paParticularSelect');
+  const currentVal = sel.value;
+  sel.innerHTML = '';
+  PA_STATE.bars.forEach(b => {
+    const opt = document.createElement('option');
+    opt.value = b.id;
+    opt.textContent = b.name;
+    sel.appendChild(opt);
+  });
+  if (currentVal && paGetBar(currentVal)) sel.value = currentVal;
+
+  paRenderHistory();
+  updatePAHeaderBalance();
+  paSave();
+}
+
+function paRenderHistory() {
+  const tbody = document.getElementById('paHistoryBody');
+  if (!PA_STATE.entries.length) {
+    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#94a3b8;">No history available</td></tr>';
+    return;
+  }
+  tbody.innerHTML = PA_STATE.entries.slice().reverse().slice(0, 50).map(e => {
+    const sign = e.kind === 'minus' ? '-' : '+';
+    const typeClass = e.kind === 'minus' ? 'bm-text-neg' : 'bm-text-pos';
+    const typeText = e.kind === 'add' ? 'Added' : 'Minus';
+    const bar = paGetBar(e.barId);
+    return `<tr>
+      <td>${bar ? escapeHtml(bar.name) : '?'}</td>
+      <td>${escapeHtml(e.desc)}</td>
+      <td>${typeText}</td>
+      <td class="${typeClass}">${sign} ${paFmt(e.amount)}</td>
+    </tr>`;
+  }).join('');
+}
+
+function paAddEntry(kind) {
+  const barId = document.getElementById('paParticularSelect').value;
+  const desc = document.getElementById('paDescInput').value.trim();
+  const amt = parseFloat(document.getElementById('paAmountInput').value);
+
+  if (!barId || isNaN(amt) || amt <= 0) {
+    alert('Please enter a valid amount.');
+    return;
+  }
+
+  const bar = paGetBar(barId);
+  if (!bar) return;
+
+  const entry = {
+    id: 'e_' + Date.now() + Math.floor(Math.random()*100),
+    barId: barId,
+    kind: kind,
+    desc: desc || (kind === 'add' ? 'Added' : 'Minus'),
+    amount: amt,
+    date: new Date().toLocaleDateString('en-IN')
+  };
+
+  if (kind === 'add') bar.balance = (Number(bar.balance) || 0) + amt;
+  else bar.balance = (Number(bar.balance) || 0) - amt;
+  
+  PA_STATE.entries.push(entry);
+
+  document.getElementById('paDescInput').value = '';
+  document.getElementById('paAmountInput').value = '';
+  paRender();
+  renderHome();
+}
+
+function paOpenDetail(barId) {
+  const bar = paGetBar(barId);
+  if (!bar) return;
+
+  document.getElementById('paDetailTitle').textContent = bar.name + ' - Details';
+  const summaryDiv = document.getElementById('paDetailSummary');
+  const tbody = document.getElementById('paDetailBody');
+  
+  const barEntries = PA_STATE.entries.filter(e => e.barId === barId);
+
+  let totalAdd = 0, totalMinus = 0;
+  barEntries.forEach(e => {
+    if (e.kind === 'add') totalAdd += e.amount;
+    else if (e.kind === 'minus') totalMinus += e.amount;
+  });
+
+  summaryDiv.innerHTML = `
+    <div style="display:flex; justify-content:space-between; margin-bottom:5px;"><span>Current Balance:</span> <strong>${paFmt(bar.balance)}</strong></div>
+    <div style="display:flex; justify-content:space-between; margin-bottom:5px;"><span>Total Added:</span> <span class="bm-text-pos">+${paFmt(totalAdd)}</span></div>
+    <div style="display:flex; justify-content:space-between;"><span>Total Minus:</span> <span class="bm-text-neg">-${paFmt(totalMinus)}</span></div>
+  `;
+
+  if (!barEntries.length) {
+    tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:#94a3b8;">No entries found</td></tr>';
+  } else {
+    tbody.innerHTML = barEntries.slice().reverse().map(e => {
+      const sign = e.kind === 'minus' ? '-' : '+';
+      const typeClass = e.kind === 'minus' ? 'bm-text-neg' : 'bm-text-pos';
+      return `<tr>
+        <td>${escapeHtml(e.desc)}<br><small style="color:#64748b">${e.date}</small></td>
+        <td class="${typeClass}">${sign}${paFmt(e.amount)}</td>
+        <td><button class="bm-del-btn" onclick="paDeleteEntry('${e.id}', '${barId}')">🗑️</button></td>
+      </tr>`;
+    }).join('');
+  }
+
+  document.getElementById('paDetailModal').classList.add('show');
+}
+
+function paDeleteEntry(entryId, currentBarId) {
+  if (!confirm('Are you sure you want to delete this entry?')) return;
+  
+  const entryIndex = PA_STATE.entries.findIndex(e => e.id === entryId);
+  if (entryIndex === -1) return;
+  
+  const entry = PA_STATE.entries[entryIndex];
+  const bar = paGetBar(entry.barId);
+  
+  if (bar) {
+    if (entry.kind === 'add') bar.balance -= entry.amount;
+    else if (entry.kind === 'minus') bar.balance += entry.amount;
+  }
+  
+  PA_STATE.entries.splice(entryIndex, 1);
+  
+  paRender();
+  renderHome();
+  paOpenDetail(currentBarId);
+}
+
+function paOpenEdit(barId) {
+  paEditingBarId = barId;
+  const bar = paGetBar(barId);
+  document.getElementById('paEditNameInput').value = bar.name;
+  
+  const delBtn = document.getElementById('paDeleteBarBtn');
+  if (bar.fixed) delBtn.style.display = 'none';
+  else delBtn.style.display = 'block';
+  
+  document.getElementById('paEditModal').classList.add('show');
+}
+
+function paSaveBarName() {
+  const name = document.getElementById('paEditNameInput').value.trim();
+  if (!name) { alert('Name cannot be empty'); return; }
+  const bar = paGetBar(paEditingBarId);
+  if (bar) bar.name = name;
+  paCloseModal('paEditModal');
+  paRender();
+}
+
+function paDeleteBar() {
+  const bar = paGetBar(paEditingBarId);
+  if (!bar) return;
+  if (bar.fixed) { alert('Fixed bars cannot be deleted.'); return; }
+  
+  if (!confirm(`Delete "${bar.name}" bar and all its entries?`)) return;
+  
+  PA_STATE.bars = PA_STATE.bars.filter(b => b.id !== paEditingBarId);
+  PA_STATE.entries = PA_STATE.entries.filter(e => e.barId !== paEditingBarId);
+  
+  paCloseModal('paEditModal');
+  paRender();
+  renderHome();
+}
+
+function paAddNewBar() {
+  const name = prompt('Enter new bar name:');
+  if (!name || !name.trim()) return;
+  PA_STATE.bars.push({
+    id: paUid(),
+    name: name.trim(),
+    type: 'extra',
+    balance: 0,
+    fixed: false,
+    color: 'bm-bar-extra'
+  });
+  paRender();
+}
+
+function paCloseModal(id) { document.getElementById(id).classList.remove('show'); }
+
+function openPersonalAccount() {
+  paRender();
+  document.getElementById('paModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePAModal(event) {
+  if (event && event.target && event.target.id !== 'paModal') return;
+  document.getElementById('paModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function paDownloadBackup() {
+  const dataStr = JSON.stringify(PA_STATE, null, 2);
+  const blob = new Blob([dataStr], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = "PersonalAccount_Backup_" + new Date().toISOString().slice(0,10) + ".json";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function paRestoreBackup(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const importedData = JSON.parse(e.target.result);
+      if (importedData.bars && importedData.entries) {
+        // Remove any B from P bar if present in old backups
+        importedData.bars = importedData.bars.filter(b => b.type !== 'bfp');
+        PA_STATE = importedData;
+        paRender();
+        renderHome();
+        alert('Backup restored successfully!');
+      } else {
+        alert('Invalid backup file format.');
+      }
+    } catch (err) {
+      alert('Error reading file. Make sure it is a valid JSON backup.');
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+// ===== Init =====
+paLoad();
 renderHome();
+paRender();
 </script>
 </body>
 </html>
